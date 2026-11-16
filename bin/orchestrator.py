@@ -764,9 +764,7 @@ def _run_interactive_loop(orchestrator: Orchestrator, args=None) -> None:
             # Per-request task-mode override: the Flutter dropdown can
             # change between USER INPUT / AUTO INPUT at any time without
             # restarting the subprocess. Legacy mode names (``open``,
-            # ``task_compliance``, ``task_compliance_auto``) are remapped by
             # ``TaskMode.parse``; the
-            # request envelope optionally carries a ``task_mode`` field.
             requested_mode = req.get("task_mode")
             if isinstance(requested_mode, str) and requested_mode.strip():
                 new_mode = TaskMode.parse(requested_mode)
